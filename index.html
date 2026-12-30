@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Fit Check | Student Job Search Prototype</title>
+<meta name="description" content="A fictional, interactive student job search prototype that separates remote eligibility from compensation.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar" aria-label="Prototype navigation">
+<div class="brand"><span class="brand-icon" aria-hidden="true">H</span><span class="brand-name">Handshake<br><small>Feature concept</small></span></div>
+<div class="side-label">EXPLORE</div>
+<div class="side-nav"><span>⌂ &nbsp; Home</span><span class="active">▤ &nbsp; Jobs</span><span>✦ &nbsp; Jobs toolkit</span><hr><span>✉ &nbsp; Inbox</span><span>□ &nbsp; Events</span><span>◎ &nbsp; People</span><span>▧ &nbsp; Employers</span><span>▤ &nbsp; Feed</span><hr><span>◈ &nbsp; AI Skills Studio</span><span>☆ &nbsp; Showcase</span></div>
+<div class="side-note">Independent demo<br>No live account connected</div></aside>
+<main>
+<header class="top"><div class="tabs"><strong>Jobs</strong><button class="tab current" id="searchTab">Search</button><button class="tab" id="savedTab">Saved <span id="savedN">0</span></button></div><span class="demo">Prototype with made-up data</span><span class="avatar" aria-label="Fictional student profile">AR</span></header>
+<section class="searchbar" aria-label="Job search"><label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Search jobs or employers" aria-label="Search jobs or employers"></label><label class="inline">Location <select id="country" aria-label="Remote work location"><option value="UK">United Kingdom</option><option value="US">United States</option><option value="CA">Canada</option></select></label><label class="inline">Job type <select id="type" aria-label="Job type"><option value="">Any</option><option>Full-time</option><option>Part-time</option><option>Internship</option></select></label><button id="reset" class="button">Reset</button></section>
+<section class="filterband"><div class="featureIntro"><div><span class="newTag">NEW CONCEPT</span><h2>Job Fit Check</h2><p>Know where you can work and what you'll be paid, before you apply.</p></div><div class="countBox"><div id="matchCount">0</div><span>confirmed matches</span></div></div>
+<div class="controls"><label class="chip"><input id="remote" type="checkbox" checked> <span>Fully remote from <b id="countryLabel">the UK</b></span></label><label class="chip"><input id="base" type="checkbox" checked> <span>Guaranteed base pay</span></label><label class="chip"><input id="unknown" type="checkbox" checked> <span>Include needs-clarification</span></label><button id="explain" class="textbutton" aria-expanded="false">How matching works</button></div><p id="explanation" hidden>Matched means the fictional listing explicitly allows remote work in your chosen country and states guaranteed base pay (when selected). Unknown information is never treated as confirmed. Mismatches are excluded by default; reset or untick preferences to explore them.</p></section>
+<div class="workspace"><section class="results" aria-label="Job results"><div class="resultshead"><span id="resultsCount" role="status" aria-live="polite"></span><label>Sort by <select id="sort"><option value="relevance">Fit</option><option value="title">Job title</option></select></label></div><div class="notice"><strong>Less guesswork, more progress</strong><br><span>Check the fit labels before opening a listing.</span></div><div id="jobList"></div></section>
+<section id="details" class="details" aria-label="Job details"></section></div>
+</main>
+<template id="empty"><div class="empty"><h2>No matching jobs</h2><p>Try broadening your search or removing a preference.</p><button class="button clearSearch">Reset search</button></div></template>
+<script src="app.js" defer></script>
+</body></html>
