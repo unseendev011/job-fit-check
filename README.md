@@ -1,26 +1,50 @@
-# Job Fit Check — Handshake feature prototype
+# Job Fit Check
 
-An independent, AI-assisted prototype inspired by the student job-search experience. **Prototype with made-up data.** This is not Handshake itself and does not connect to its services.
+A lightweight web prototype that helps students identify job opportunities with genuine remote eligibility and transparent compensation before they invest time applying.
 
-## 1. What it does and how to run
-The existing remote filter answers whether a role is remote in some setting. The added fit check instead asks whether a student can work remotely from a selected country and whether the compensation includes a guaranteed base. The prototype surfaces the fictional evidence next to each answer and keeps uncertainty visible. Choose UK/US/Canada, toggle remote and base-pay requirements, include or exclude ambiguous listings, search and save results. It supports desktop and mobile.
+**[Launch the interactive demo](https://unseendev011.github.io/job-fit-check/)**
 
-Open `index.html` or run `python3 -m http.server 8000` in the project directory and visit localhost:8000. No dependencies, build, sign-in, keys, or backend required.
+This is an independent concept inspired by the Handshake job-search experience. All listings are fictional; no real account or recruitment system is connected.
 
-## 2. AI tools and collaboration rules
-ChatGPT/Codex assisted with research, concept refinement, interface design, code, copy and tests. The concept explores a common job-search need: genuinely remote roles and guaranteed base pay. The specific Job Fit Check design was proposed by the AI assistant. Working rules: only synthetic listings, no real student information, no live endpoints, no invented evidence, explicit uncertainty, and test changes before publishing.
+## Product problem
 
-## 3. AI-assisted design decision
-The implementation deliberately avoids a single opaque match percentage. Location and base pay are evaluated separately using yes/no/unknown, and the exact sample statements are exposed. That is safer and more actionable than penalising an ambiguous listing or treating a missing field as verified. This design choice was proposed during AI-assisted development.
+A job being labelled remote does not necessarily mean that a candidate can work from their own country. Compensation descriptions can also obscure whether a base salary is guaranteed. Job Fit Check makes both constraints directly visible, including supporting listing evidence and explicit unknown states rather than an opaque match score.
 
-## 4. Implementation and assumptions
-Vanilla HTML, CSS and JavaScript are enough for this single flow. A static list in `app.js` is the mock data source; pure status logic keeps filter behavior inspectable. Saves are local to the browser and never sent to a service. No external assets, account or analytics. In a real integration, recruiters would explicitly attest to allowed work locations, base compensation and onboarding arrangements; unknown fields would remain unknown. Work authorization is separate from physical work location. Guaranteed hourly pay is not a guarantee of minimum working hours. No actual jobs are available from the demo.
+## Features
 
-## Test checklist
-- UK default: two confirmed fits and two ambiguous matches.
-- Excluding ambiguity leaves two confirmed fits; US shows the US role and two ambiguous examples (location or pay).
-- Commission-only and hybrid examples are hidden when respective filters apply, visible with both filters off.
-- Search, type selector, save/remove, sorting, zero-result reset and mobile list/detail navigation work.
-- Preview next step does not submit anything.
+- Country-aware remote eligibility for the UK, US and Canada.
+- Guaranteed base pay preference, with explicit confirmed, unconfirmed and mismatch states.
+- Interactive keyword search, employment-type filters, sorting and a saved-jobs view.
+- Evidence panels and clarification questions for uncertain listings.
+- Responsive layout, keyboard-accessible controls and accessible status labels.
 
-Local browser checks confirmed the default results, location switching, ambiguous-case visibility, search, saved-list add/remove, all results, internship filter and safe application preview. Mobile layout is responsive by design but has not been verified in a mobile browser.
+## Engineering approach
+
+| Component | Implementation |
+| --- | --- |
+| Front end | Semantic HTML, responsive CSS and vanilla JavaScript |
+| Matching logic | Deterministic evaluation of remote eligibility and base pay, including unknown values |
+| Data | Synthetic structured job objects; no live integrations |
+| State | Client-side filters and local browser storage for saved jobs |
+| Testing | Browser interaction checks and a repeatable Playwright test script |
+| Deployment | Static hosting through GitHub Pages |
+
+The rules engine separates work location from compensation. Each criterion is evaluated independently so missing evidence is never interpreted as a confirmed match. Work authorization and physical work location are different requirements, and a guaranteed hourly rate does not imply guaranteed hours.
+
+## Quick start
+
+Open `index.html` directly or serve the directory locally:
+
+```bash
+python3 -m http.server 8000
+```
+
+Visit http://localhost:8000. No application dependencies, backend or API keys are needed. The optional Playwright test script requires Node.js, Playwright and Chromium.
+
+## Validation
+
+Six checks passed against the published demo: default result counts, confirmed-only filtering, US eligibility, search and evidence, saving/removing jobs, and reset. Additional local browser checks covered job type and the simulated application preview. The mobile-responsive layout is implemented, but has not been verified in a mobile browser.
+
+## Development notes
+
+ChatGPT/Codex proposed the feature design based on an identified remote-work and base-pay problem, and assisted with research, design, implementation, copy and testing. The design deliberately uses explainable yes/no/unknown rules instead of a single score. Development guardrails: synthetic data only, no personal information, no live recruitment actions, explicit uncertainty and verification before publishing.
