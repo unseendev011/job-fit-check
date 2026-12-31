@@ -47,4 +47,4 @@ Six checks passed against the published demo: default result counts, confirmed-o
 
 ## Development notes
 
-ChatGPT/Codex proposed the feature design based on an identified remote-work and base-pay problem, and assisted with research, design, implementation, copy and testing. The design deliberately uses explainable yes/no/unknown rules instead of a single score. Development guardrails: synthetic data only, no personal information, no live recruitment actions, explicit uncertainty and verification before publishing.
+remote-work and base-pay problem, and assisted with research, design, implementation, copy and testing. The design deliberately uses explainable yes/no/unknown rules instead of a single score. Development guardrails: synthetic data only, no personal information, no live recruitment actions, explicit uncertainty and verification before publishing.
